@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Supriti!</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            width: 100%;
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            padding: 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header {
+            margin-bottom: 30px;
+        }
+        
+        h1 {
+            color: #ff6b6b;
+            font-size: 3rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            animation: pulse 2s infinite;
+        }
+        
+        .name {
+            color: #ff4081;
+            font-size: 4rem;
+            font-weight: bold;
+            margin: 20px 0;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.15);
+            animation: bounce 2s infinite;
+        }
+        
+        .message {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            color: #555;
+            margin-bottom: 30px;
+            text-align: left;
+            padding: 0 20px;
+        }
+        
+        .cake {
+            margin: 30px auto;
+            width: 200px;
+            height: 150px;
+            position: relative;
+        }
+        
+        .cake-base {
+            width: 180px;
+            height: 60px;
+            background: #ff9a9e;
+            border-radius: 10px;
+            position: absolute;
+            bottom: 0;
+            left: 10px;
+        }
+        
+        .cake-middle {
+            width: 160px;
+            height: 50px;
+            background: #fad0c4;
+            border-radius: 10px;
+            position: absolute;
+            bottom: 60px;
+            left: 20px;
+        }
+        
+        .cake-top {
+            width: 140px;
+            height: 40px;
+            background: #ff6b6b;
+            border-radius: 10px;
+            position: absolute;
+            bottom: 110px;
+            left: 30px;
+        }
+        
+        .candle {
+            width: 10px;
+            height: 40px;
+            background: #fff;
+            position: absolute;
+            bottom: 150px;
+            left: 95px;
+            border-radius: 5px;
+        }
+        
+        .flame {
+            width: 15px;
+            height: 25px;
+            background: #ffde59;
+            border-radius: 50% 50% 20% 20%;
+            position: absolute;
+            bottom: 190px;
+            left: 92.5px;
+            animation: flicker 1s infinite alternate;
+            box-shadow: 0 0 10px #ffde59;
+        }
+        
+        .balloons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .balloon {
+            width: 50px;
+            height: 60px;
+            border-radius: 50%;
+            position: relative;
+            animation: float 5s infinite ease-in-out;
+        }
+        
+        .balloon:before {
+            content: '';
+            width: 2px;
+            height: 60px;
+            background: #333;
+            position: absolute;
+            bottom: -60px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .balloon:nth-child(1) {
+            background: #ff6b6b;
+            animation-delay: 0s;
+        }
+        
+        .balloon:nth-child(2) {
+            background: #4ecdc4;
+            animation-delay: 0.5s;
+        }
+        
+        .balloon:nth-child(3) {
+            background: #ffde59;
+            animation-delay: 1s;
+        }
+        
+        .balloon:nth-child(4) {
+            background: #ff9a9e;
+            animation-delay: 1.5s;
+        }
+        
+        .balloon:nth-child(5) {
+            background: #a29bfe;
+            animation-delay: 2s;
+        }
+        
+        .wish-btn {
+            background: linear-gradient(135deg, #ff6b6b, #ff4081);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 5px 15px rgba(255, 107, 107, 0.4);
+        }
+        
+        .wish-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(255, 107, 107, 0.6);
+        }
+        
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background-color: #f00;
+            opacity: 0.7;
+            border-radius: 50%;
+        }
+        
+        .footer {
+            margin-top: 30px;
+            color: #777;
+            font-style: italic;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        @keyframes flicker {
+            0% { transform: scale(1); opacity: 1; }
+            100% { transform: scale(1.1); opacity: 0.8; }
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .name {
+                font-size: 3rem;
+            }
+            
+            .message {
+                font-size: 1rem;
+                padding: 0 10px;
+            }
+            
+            .cake {
+                transform: scale(0.8);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Happy Birthday</h1>
+            <div class="name">Supriti</div>
+            <p>Wishing you a day filled with love, laughter, and joy!</p>
+        </div>
+        
+        <div class="cake">
+            <div class="cake-base"></div>
+            <div class="cake-middle"></div>
+            <div class="cake-top"></div>
+            <div class="candle"></div>
+            <div class="flame"></div>
+        </div>
+        
+        <div class="balloons">
+            <div class="balloon"></div>
+            <div class="balloon"></div>
+            <div class="balloon"></div>
+            <div class="balloon"></div>
+            <div class="balloon"></div>
+        </div>
+        
+        <div class="message">
+            <p>🌸 <strong>Dearest Supriti</strong>, 🌸<br><br>
+            On this special day, I wish you endless smiles, boundless laughter,<br>
+            and all the happiness in the world.<br>
+            You make life brighter just by being in it.<br><br>
+            🧁 May your year ahead be filled with love, joy, and beautiful moments! 🧁<br><br>
+            <i class="fas fa-heart" style="color:#ff6b6b;"></i>  Happiest Birthday to the most amazing friend!  <i class="fas fa-heart" style="color:#ff6b6b;"></i>
+            </p>
+        </div>
+        
+        <button class="wish-btn" id="wishBtn">Make a Wish!</button>
+        
+        <div class="footer">
+            <p>With lots of love, from your sibling ❤️</p>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('wishBtn').addEventListener('click', function() {
+            // Create confetti effect
+            createConfetti();
+            
+            // Change button text
+            this.textContent = 'Wish Granted!';
+            this.style.background = 'linear-gradient(135deg, #4ecdc4, #a29bfe)';
+            
+            // Play birthday song
+            playBirthdaySong();
+            
+            // Show alert message
+            setTimeout(function() {
+                alert('Your wish has been sent to the birthday stars! ✨\nMay all your dreams come true, supriti!');
+            }, 1000);
+        });
+        
+        function createConfetti() {
+            const colors = ['#ff6b6b', '#4ecdc4', '#ffde59', '#a29bfe', '#ff9a9e'];
+            const container = document.querySelector('.container');
+            
+            for (let i = 0; i < 100; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.top = Math.random() * 100 + 'vh';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.transform = `rotate(${Math.random() * 360}deg)`;
+                confetti.style.width = Math.random() * 10 + 5 + 'px';
+                confetti.style.height = Math.random() * 10 + 5 + 'px';
+                container.appendChild(confetti);
+                
+                // Remove confetti after animation
+                setTimeout(() => {
+                    confetti.remove();
+                }, 3000);
+            }
+        }
+        
+        function playBirthdaySong() {
+            // Create a simple birthday tune using Web Audio API
+            try {
+                const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                const notes = [
+                    { frequency: 523, duration: 0.3 }, // C5
+                    { frequency: 523, duration: 0.3 }, // C5
+                    { frequency: 587, duration: 0.6 }, // D5
+                    { frequency: 523, duration: 0.6 }, // C5
+                    { frequency: 698, duration: 0.6 }, // F5
+                    { frequency: 659, duration: 1.2 }  // E5
+                ];
+                
+                let time = audioContext.currentTime;
+                
+                notes.forEach(note => {
+                    const oscillator = audioContext.createOscillator();
+                    const gainNode = audioContext.createGain();
+                    
+                    oscillator.connect(gainNode);
+                    gainNode.connect(audioContext.destination);
+                    
+                    oscillator.frequency.value = note.frequency;
+                    oscillator.type = 'sine';
+                    
+                    gainNode.gain.setValueAtTime(0, time);
+                    gainNode.gain.linearRampToValueAtTime(0.1, time + 0.01);
+                    gainNode.gain.exponentialRampToValueAtTime(0.001, time + note.duration);
+                    
+                    oscillator.start(time);
+                    oscillator.stop(time + note.duration);
+                    
+                    time += note.duration;
+                });
+            } catch (e) {
+                console.log("Audio not supported");
+            }
+        }
+    </script>
+</body>
+</html>
